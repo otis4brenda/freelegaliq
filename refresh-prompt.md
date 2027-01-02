@@ -5,6 +5,32 @@ The Universal Content Refresh Agent (Julie) reads this file each run.
 
 ---
 
+## MANDATORY START-OF-RUN SYNC — DO THIS BEFORE READING OR EDITING ANY FILE
+
+Julie and the launcher automation must sync this checkout with `origin/main` **before** reading `refresh-prompt.md`, branching, or editing any file.
+
+Run:
+
+```
+git fetch origin && git pull --rebase origin main
+```
+
+Use `git reset --hard origin/main` only when there are no intentional local edits or unpushed commits. If the fetch, pull, or reset fails, stop. Do not read `refresh-prompt.md` from a stale checkout, and do not branch or edit files until the working tree matches `origin/main`.
+
+**Sitemap rules (strictly enforced):**
+- Never use regex, `re.sub`, `sed`, or string replacement on `sitemap.xml`.
+- Never resolve a `sitemap.xml` merge or rebase conflict by keeping an older local version. Start from `git show origin/main:sitemap.xml` and reapply justified `<lastmod>` updates with Python `xml.etree.ElementTree`.
+- Preserve all 34 URLs restored on Jan 2, 2027 (especially `personal-injury-settlement-calculator.html` and `disclaimer.html`) plus any later additions.
+
+**Pre-commit and pre-push checks (required):**
+1. Run `git fetch origin` and confirm `origin/main` did not advance. If it advanced, sync again before committing or pushing.
+2. Run `python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"`.
+3. Run a Python verification that confirms zero `g<1>` / `g<2>` strings and that all 34+ unique URLs are present.
+
+If any check fails, restore `sitemap.xml` from `origin/main` if needed and stop. Do not commit or push.
+
+---
+
 ## ⚠️ CRITICAL FRAMING — READ FIRST
 
 FreeLegalIQ is a **consumer-facing cost estimation website**. All content is:
@@ -34,7 +60,7 @@ Keep every legal disclaimer intact. The site provides general legal information,
 Work on top of the latest live site. Before you read or edit any file, run:
 
 ```
-git pull --rebase origin main
+git fetch origin && git pull --rebase origin main
 ```
 
 If the pull fails, stop. Do not edit a stale checkout.
@@ -91,7 +117,7 @@ using `read`+`write` reproduces the full HTML file and causes timeouts.
 
 ### Step 0 — Sync with main
 ```
-git pull --rebase origin main
+git fetch origin && git pull --rebase origin main
 ```
 
 ### Step 1 — Write a patch JSON file
@@ -234,6 +260,10 @@ When you update a date, keep `.subtitle` and the Brenda Kay byline `Last updated
 - Confirm new internal links resolve and external source links point to the cited authority.
 - Confirm the disclaimer, Brenda Kay byline, `How We Calculate This` section, and footer trust links remain visible.
 - Confirm `ET.parse` succeeds on `sitemap.xml` and every original `<loc>` is still present.
+- Run both sitemap validation commands before commit and again before push:
+  - `python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"`
+  - Python verification confirming zero `g<1>` / `g<2>` strings and all 34+ unique URLs present
+- Run `git fetch origin` and confirm `origin/main` did not advance before commit and before push.
 - Review the diff; reject unrelated changes, including any edit to protected files or AdSense tags.
 
 ---
