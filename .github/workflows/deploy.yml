@@ -25,10 +25,45 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Stage public site files
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          # Copy only public website files. Internal notes, agent state, and logs stay unpublished.
+          find . -maxdepth 1 -type f \( \
+            -name '*.html' -o \
+            -name '*.xml' -o \
+            -name '*.txt' -o \
+            -name '*.svg' -o \
+            -name '*.jpg' -o \
+            -name '*.png' -o \
+            -name '*.ico' -o \
+            -name 'CNAME' -o \
+            -name '.nojekyll' \
+          \) -exec cp {} _site/ \;
+          cp -a assets images blog _site/
+          rm -f _site/blog/content-additions-done.txt
+          # Fail the deploy if any known internal file leaked into the artifact.
+          for leaked in \
+            refresh-prompt.md \
+            julie-state.json \
+            decision-guide-standard.md \
+            blog/content-additions-done.txt
+          do
+            if [ -e "_site/${leaked}" ]; then
+              echo "Internal file leaked into Pages artifact: ${leaked}" >&2
+              exit 1
+            fi
+          done
+          if find _site -name '*.md' | grep -q .; then
+            echo "Markdown notes must not be published:" >&2
+            find _site -name '*.md' >&2
+            exit 1
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

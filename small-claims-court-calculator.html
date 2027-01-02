@@ -262,7 +262,7 @@
 
   <div class="calc-panel">
     <h2>Small Claims Cost Estimator</h2>
-    <p class="subtitle">All calculations stay in your browser — nothing is sent or stored. · Updated December 2026</p>
+    <p class="subtitle">All calculations stay in your browser — nothing is sent or stored. · Updated January 2027</p>
     <p class="privacy-note"><strong>Private by design:</strong> your entries are calculated in this browser and are not sent to FreeLegalIQ.</p>
 
     <div class="form-group">
@@ -449,12 +449,38 @@
     <h3 style="font-size: 1.1rem; font-weight: 700; color: #6b4f00; margin-bottom: 12px;">&#9878;&#65039; When to Consider an Attorney for Small Claims Court</h3>
     <p style="font-size: 0.93rem; line-height: 1.75; color: #5a4000;">Small claims court is specifically designed for self-representation, and in some states like California, attorneys are actually barred from appearing at small claims hearings. That said, a one-time legal consultation ($150–$300) can be worth it in a few situations: if your claim is near the upper limit and you want to confirm you're presenting the strongest possible case; if the defendant has filed a counterclaim for a significant amount; if the case involves a complex contract interpretation or landlord-tenant law question; or if you're unsure whether the defendant can be successfully served or has collectible assets. Before filing, it's also worth consulting your state bar association's lawyer referral service or a legal aid clinic, many of which offer free advice sessions for small claims litigants.</p>
   </div>
-</div>
+<div class="content-section" id="how-we-calculate" style="background:#fff;border:1px solid #d8dde9;border-radius:12px;padding:28px 32px;margin:28px 0;box-shadow:0 2px 16px rgba(26,39,68,0.08);">
+    <h2 style="font-size:1.25rem;font-weight:800;color:#1a2744;margin-bottom:14px;">How We Calculate This</h2>
+    
+    <p style="font-size:0.93rem;line-height:1.75;color:#374151;margin-bottom:14px;">The small-claims estimator looks up the selected state's claim limit and filing-fee band, then adds a service-of-process band: certified mail uses the state's mail range, sheriff or constable service uses $40–$100, and a private process server uses $55–$130. The displayed filing cost is filing fee plus service. The claim amount itself is not added to that cost; it is compared with the state limit so the page can say whether the claim fits. California business plaintiffs use a $6,250 cap instead of the $12,500 individual cap.</p>
+    <p style="font-size:0.93rem;line-height:1.75;color:#374151;margin-bottom:14px;"><strong>Worked example — California individual, $2,500, certified mail.</strong> Claim limit $12,500, so the claim fits. Filing fee $30–$75 + mail service $15–$25 = <strong>$45–$100</strong> estimated cost to file. California Courts currently describe small-claims filing fees as about $30–$100, which is consistent with that planning band.</p>
+    <p style="font-size:0.93rem;line-height:1.75;color:#374151;margin-bottom:14px;"><strong>Worked example — Texas, $8,000, sheriff service.</strong> Claim limit $20,000, so the claim fits. Filing fee $46–$131 + sheriff service $40–$100 = <strong>$86–$231</strong>. If the same Texas claim were $22,000, the calculator would flag that the amount exceeds the $20,000 limit; the filing-cost range would not change, because the tool estimates the cost to file, not the amount recovered.</p>
+    <h3 style="font-size:1.1rem;font-weight:700;color:#1a2744;margin:18px 0 10px;">Fee breakdown used by the calculator</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:14px;">
+      <thead><tr style="background:#1a2744;color:#fff;"><th style="padding:8px 10px;text-align:left;">Component</th><th style="padding:8px 10px;text-align:left;">What it covers</th><th style="padding:8px 10px;text-align:left;">Typical band in the tool</th></tr></thead>
+      <tbody>
+        <tr style="background:#f9fafb;"><td style="padding:7px 10px;">Filing fee</td><td style="padding:7px 10px;">Court charge to open the case</td><td style="padding:7px 10px;">Often $15–$300 depending on state and claim size</td></tr>
+        <tr><td style="padding:7px 10px;">Certified mail</td><td style="padding:7px 10px;">Clerk-handled mail service where allowed</td><td style="padding:7px 10px;">About $10–$75</td></tr>
+        <tr style="background:#f9fafb;"><td style="padding:7px 10px;">Sheriff / constable</td><td style="padding:7px 10px;">Personal service by a public officer</td><td style="padding:7px 10px;">$40–$100 planning range</td></tr>
+        <tr><td style="padding:7px 10px;">Process server</td><td style="padding:7px 10px;">Private personal service</td><td style="padding:7px 10px;">$55–$130 planning range</td></tr>
+        <tr style="background:#f9fafb;"><td style="padding:7px 10px;">Collection after judgment</td><td style="padding:7px 10px;">Wage garnishment, levy, or lien</td><td style="padding:7px 10px;">Not included; extra filings and fees may apply</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.93rem;line-height:1.75;color:#374151;margin-bottom:14px;"><strong>Jurisdiction and limitations.</strong> Claim limits, who may appear, appeal rights, and service methods are local. Winning a judgment does not mean the court will collect the money. Confirm the current fee, limit, and forms with the court that would hear the claim. County add-on fees can sit above the statewide base fee.</p>
+    <p style="font-size:0.93rem;line-height:1.75;color:#374151;margin-bottom:8px;"><strong>Official primary sources</strong></p>
+    <ul style="margin:0 0 0 20px;color:#374151;font-size:0.93rem;line-height:1.7;">
+      <li><a href="https://www.courts.ca.gov/selfhelp-smallclaims.htm" target="_blank" rel="noopener">California Courts Self-Help Guide — small claims</a></li>
+      <li><a href="https://www.usa.gov/courts" target="_blank" rel="noopener">USA.gov courts directory</a></li>
+      <li><a href="https://www.txcourts.gov/" target="_blank" rel="noopener">Texas Judicial Branch</a></li>
+      <li><a href="https://www.usa.gov/legal-aid" target="_blank" rel="noopener">USA.gov — find a lawyer and affordable legal aid</a></li>
+    </ul>
 
+  </div>
+</div>
 
 <!-- E-E-A-T Attribution -->
 <div style="background:#f0f2f8;border-top:1px solid #d8dde9;padding:20px 24px;text-align:center;font-size:0.83rem;color:#6b7280;">
-  <p>Written by the <strong><a href="/about.html" style="color:#1a2744;text-decoration:none;">FreeLegalIQ Editorial Team</a></strong> &nbsp;&middot;&nbsp; Last updated: <strong>August 2026</strong></p>
+  <p>Written and reviewed by <strong><a href="/author-brenda-kay.html" style="color:#1a2744;text-decoration:none;">Brenda Kay</a></strong> &nbsp;&middot;&nbsp; Last updated: <strong>January 2027</strong></p>
   <p style="margin-top:6px;max-width:700px;margin-left:auto;margin-right:auto;">Filing fee limits and small claims court thresholds sourced from the National Center for State Courts (NCSC) and state court self-help center publications.</p>
 </div>
 
@@ -475,6 +501,8 @@
   <p><a href="/sources-and-methodology.html">Methodology &amp; Sources</a></p>
   <p style="margin-top:12px; font-size:0.82rem; color:#d1d5db; max-width:640px; margin-left:auto; margin-right:auto; line-height:1.6;">💡 Some links on this site are affiliate links — clicking them costs you nothing extra. The small commission we earn is what helps us keep the lights on and every calculator on this site free, forever. Think of it as a way to support us while you shop for something you were already looking for. We appreciate it more than you know.</p>
   <p style="margin-top:12px; font-size:0.82rem; color:#d1d5db; max-width:640px; margin-left:auto; margin-right:auto; line-height:1.6;">📬 <strong style="color:#ffffff;">Get the FreeIQ Weekly Newsletter</strong> — one useful finance, insurance, or legal insight per week, free. <a href="https://freeiqmedia.substack.com" target="_blank" rel="noopener" style="color:#f59e0b; text-decoration:underline;">Subscribe at freeiqmedia.substack.com →</a> No spam. Unsubscribe anytime.</p>
+
+  <p class="trust-footer-links" style="margin-top:8px;"><a href="/disclaimer.html">Disclaimer</a></p>
 </footer>
 
 <script>
